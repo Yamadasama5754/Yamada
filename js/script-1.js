@@ -428,7 +428,7 @@ function sky(text){
 function neon(){
   const sign=$("neon"),b=sign.firstChild;sign.style.display="flex";
   const show=m=>{b.firstChild.textContent=m;b.classList.remove("on");void b.offsetWidth;b.classList.add("on");};
-  show("Happy New Year\nAya");setTimeout(()=>show("Stay happy,\nmy friend"),6000);
+  show("Happy New Year\nAya");setTimeout(()=>show("Keep shining,\nbeautiful"),6000);
   setTimeout(()=>{sign.style.display="none";finale();},12000);
 }
 const ready=()=>{$("start").disabled=false;$("start").textContent="Start";};
