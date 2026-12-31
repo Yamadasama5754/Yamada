@@ -376,13 +376,19 @@ function dot(color,r){const e=document.createElement("canvas");e.width=e.height=
   g.addColorStop(0,"#fff");g.addColorStop(.2,color);g.addColorStop(.45,color);g.addColorStop(.5,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(0,0,r*4,r*4);return e;}
 function go(){
   const v=$("fire"),song=$("song"),box=$("count"),num=box.querySelector("b");
-  const u=v.play();if(u)u.then(()=>{if(v.style.display!=="block")v.pause();}).catch(()=>{});  // فتح تشغيل الصوت من ضغطة Start
   v.pause();box.hidden=false;window.busy=true;song.muted=true;const q=song.play();if(q)q.then(()=>{if(window.busy)song.pause();song.muted=false;}).catch(()=>{song.muted=false;});
   let n=3;const tick=()=>{if(!n){box.hidden=true;playVideo();return;}num.textContent=n--;num.classList.remove("pop");void num.offsetWidth;num.classList.add("pop");setTimeout(tick,1000);};tick();
   function playVideo(){
     window.busy=true;song.pause();v.currentTime=0;v.style.display="block";let done=false;
     const after=()=>{if(done)return;done=true;v.pause();v.style.display="none";window.busy=false;window.resumeSong();askWish();};
-    v.onended=v.onerror=after;v.play().catch(after);
+    v.onended=after;
+    const help=(text,act)=>{const h=document.createElement("button");h.type="button";h.textContent=text;
+      h.style.cssText="position:fixed;left:50%;bottom:12%;transform:translateX(-50%);z-index:40;padding:14px 26px;border-radius:99px;border:0;background:#ffe9a8;color:#3a0a26;font:700 17px Georgia,serif";
+      h.onclick=()=>{h.remove();act();};document.body.appendChild(h);};
+    const broken=()=>help("Video not found: "+v.getAttribute("src")+" (tap to skip)",after);
+    v.onerror=broken;
+    if(v.error)broken();
+    else v.play().catch(()=>{if(v.error)return;help("Tap to play the video",()=>v.play().catch(after));});
   }
 }
 function askWish(){
